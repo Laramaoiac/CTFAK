@@ -16,7 +16,10 @@ namespace CTFAK.MMFParser.Translation
     public static class MFAGenerator
     {
         
-        public const string TemplatePath = @"template.mfa";
+        // Next to the game first, then next to CTFAK itself.
+        public static string TemplatePath => File.Exists("template.mfa")
+            ? "template.mfa"
+            : Path.Combine(System.AppDomain.CurrentDomain.BaseDirectory, "template.mfa");
         public const string TemplateLink = @"https://github.com/CTFAK/CTFAK/raw/master/Dependencies/template.mfa";
 
 
@@ -57,7 +60,7 @@ namespace CTFAK.MMFParser.Translation
             Settings.GameType = cacheType;
             Pame2Mfa.Translate(ref template, Program.CleanData); //Translation
 
-            var dumpPath = Program.CleanData.EditorFilename?.Value?.Length > 0 ? $"{Settings.DumpPath}\\{Path.GetFileNameWithoutExtension(Program.CleanData.EditorFilename.Value)}.mfa" : $"{Settings.DumpPath}\\out.mfa";
+            var dumpPath = Program.CleanData.EditorFilename?.Value?.Length > 0 ? $"{Settings.DumpPath}/{Path.GetFileNameWithoutExtension(Program.CleanData.EditorFilename.Value)}.mfa" : $"{Settings.DumpPath}/out.mfa";
             Logger.Log("Writing mfa to " + dumpPath);
                 var mfaWriter =
                 new ByteWriter(dumpPath,FileMode.Create); //New writer for new MFA

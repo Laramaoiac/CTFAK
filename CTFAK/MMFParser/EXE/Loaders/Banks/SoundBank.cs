@@ -152,7 +152,7 @@ namespace CTFAK.MMFParser.EXE.Loaders.Banks
             if (Settings.DumpSounds)
             {
                 Name = Helper.CleanInput(Name);
-                File.WriteAllBytes($"{Settings.SoundPath}\\{Name}.wav", Data);
+                File.WriteAllBytes($"{Settings.SoundPath}/{Name}.wav", Data);
             }
         }
 

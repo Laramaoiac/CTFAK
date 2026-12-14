@@ -132,13 +132,13 @@ namespace CTFAK.MMFParser.EXE
             {
                 switch (Path.GetExtension(PackFilename))
                 {
-                    case ".exe": path = $"{Settings.EXEPath}\\{PackFilename}";
+                    case ".exe": path = $"{Settings.EXEPath}/{PackFilename}";
                         break;
-                    case ".dll": path = $"{Settings.DLLPath}\\{PackFilename}";
+                    case ".dll": path = $"{Settings.DLLPath}/{PackFilename}";
                         break;
-                    case ".mfx": path = $"{Settings.ExtensionPath}\\{PackFilename}";
+                    case ".mfx": path = $"{Settings.ExtensionPath}/{PackFilename}";
                         break;
-                    default: path = $"{Settings.DumpPath}\\PackData\\{PackFilename}";
+                    default: path = $"{Settings.DumpPath}/PackData/{PackFilename}";
                         break;
                 }
             }

@@ -117,7 +117,7 @@ namespace CTFAK.MMFParser.EXE.Loaders.Banks
                     var item = new ImageItem(Reader);
                     item.Read();
                     if (Settings.GameType != GameType.Android) tempImages.Add(item.Handle, item);
-                    if (SaveImages) item.Save($"{Settings.ImagePath}\\" + item.Handle.ToString() + ".png");
+                    if (SaveImages) item.Save($"{Settings.ImagePath}/" + item.Handle.ToString() + ".png");
                     OnImageSaved?.Invoke(i, (int)count);
                 }
             }
@@ -376,7 +376,7 @@ namespace CTFAK.MMFParser.EXE.Loaders.Banks
             }
 
             // Logger.Log("ImageSize: "+_colorArray.Length);
-            Save($@"{Settings.ImagePath}\\{Handle}.png");
+            Save($@"{Settings.ImagePath}/{Handle}.png");
             return;
         }
 

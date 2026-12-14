@@ -97,7 +97,7 @@ namespace CTFAK.MMFParser.EXE.Loaders.Banks
             if (Settings.DumpMusic)
             {
                 Logger.Log("Saving MIDI: "+Name);
-                Save($"{Settings.MusicPath}\\{Helper.CleanInput(Name)}.MID");
+                Save($"{Settings.MusicPath}/{Helper.CleanInput(Name)}.MID");
             }
         }
 

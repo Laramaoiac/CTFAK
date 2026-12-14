@@ -8,6 +8,7 @@ namespace CTFAK.Utils
         
         public static UInt32 MakeChecksumNative(string name, string pass)
         {
+            if (PortableNative.Enabled) return PortableNative.GenChecksum(name, pass);
             var namePtr = Marshal.StringToHGlobalUni(name);
             var passPtr = Marshal.StringToHGlobalUni(pass);
             var result = NativeLib.GenChecksum(namePtr,passPtr);

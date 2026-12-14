@@ -94,7 +94,7 @@ namespace CTFAK.MMFParser.EXE.Loaders
             newString += $"VersionLs={VersionLs}\n";
             newString += $"VersionMs={VersionMs}\n";
             newString += $"SubType={SubType}\n";
-            File.WriteAllText($"{Settings.DumpPath}\\ext", newString);
+            File.WriteAllText($"{Settings.DumpPath}/ext", newString);
         }
 
         public override void Write(ByteWriter Writer)

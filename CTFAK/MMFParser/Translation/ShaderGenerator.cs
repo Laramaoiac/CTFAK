@@ -11,9 +11,9 @@ namespace CTFAK.MMFParser.Translation
         {
             Logger.Log("Translating shader: "+shader.Name);
             var shaderName = Path.GetFileNameWithoutExtension(shader.Name);
-            var fxPath = $"{Settings.DumpPath}\\Shaders\\{shaderName}\\{shader.Name}";
-            var xmlPath = $"{Settings.DumpPath}\\Shaders\\{shaderName}\\{shaderName}.xml";
-            Directory.CreateDirectory($"{Settings.DumpPath}\\Shaders\\{shaderName}");
+            var fxPath = $"{Settings.DumpPath}/Shaders/{shaderName}/{shader.Name}";
+            var xmlPath = $"{Settings.DumpPath}/Shaders/{shaderName}/{shaderName}.xml";
+            Directory.CreateDirectory($"{Settings.DumpPath}/Shaders/{shaderName}");
             
             
             

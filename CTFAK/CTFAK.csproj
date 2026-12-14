@@ -304,6 +304,8 @@
     <Compile Include="Utils\ImageHelper.cs" />
     <Compile Include="Utils\Logger.cs" />
     <Compile Include="Utils\NativeLib.cs" />
+    <Compile Include="Utils\PortableNative.cs" />
+    <Compile Include="Utils\PeIcons.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

@@ -23,6 +23,13 @@ namespace CTFAK.Utils
             combined += data2;
             combined += data3;
             Logger.Log("Combined data " + combined, true, ConsoleColor.Yellow);
+            if (PortableNative.Enabled)
+            {
+                _decryptionKey = PortableNative.MakeKey(data1, data2, data3, MagicChar);
+                Logger.Log($"First 16-Bytes of key: {_decryptionKey.GetHex(16)}", true, ConsoleColor.Yellow);
+                File.WriteAllBytes($"{Settings.DumpPath}/key.bin", _decryptionKey);
+                return;
+            }
             var data1Ptr = Marshal.StringToHGlobalAnsi(data1);
             var data2Ptr = Marshal.StringToHGlobalAnsi(data2);
             var data3Ptr = Marshal.StringToHGlobalAnsi(data3);
@@ -34,7 +41,7 @@ namespace CTFAK.Utils
             Marshal.FreeHGlobal(keyPtr);
             _decryptionKey = key;
             Logger.Log($"First 16-Bytes of key: {_decryptionKey.GetHex(16)}", true, ConsoleColor.Yellow);
-            File.WriteAllBytes($"{Settings.DumpPath}\\key.bin", _decryptionKey);
+            File.WriteAllBytes($"{Settings.DumpPath}/key.bin", _decryptionKey);
         }
 
         public static void MakeKeyUnicode(string data1, string data2, string data3)
@@ -43,6 +50,12 @@ namespace CTFAK.Utils
             IntPtr data2ptr;
             IntPtr data3ptr;
             IntPtr keyPtr;
+            if (PortableNative.Enabled)
+            {
+                _decryptionKey = PortableNative.MakeKeyW(data1, data2, data3, MagicChar);
+                Logger.Log($"First 16-Bytes of key: {_decryptionKey.GetHex(16)}", true, ConsoleColor.Yellow);
+                return;
+            }
             data1ptr = Marshal.StringToHGlobalUni(data1);
             data2ptr = Marshal.StringToHGlobalUni(data2);
             data3ptr = Marshal.StringToHGlobalUni(data3);
@@ -60,6 +73,13 @@ namespace CTFAK.Utils
 
         public static byte[] MakeKeyFromComb(string data, byte magicChar = 54)
         {
+            if (PortableNative.Enabled)
+            {
+                var portableKey = PortableNative.MakeKeyCombined(data, magicChar);
+                Array.Resize(ref portableKey, data.Length);
+                Array.Resize(ref portableKey, 256);
+                return portableKey;
+            }
             var rawKeyPtr = Marshal.StringToHGlobalAnsi(data);
             var ptr = NativeLib.make_key_combined(rawKeyPtr, magicChar);
 
@@ -111,6 +131,7 @@ namespace CTFAK.Utils
         }
         public static byte[] DecryptChunk(byte[] chunkData, int chunkSize)
         {
+            if (PortableNative.Enabled) return PortableNative.DecodeChunk(chunkData, chunkSize, MagicChar, _decryptionKey);
             IntPtr inputChunkPtr = Marshal.AllocHGlobal(chunkData.Length);
             Marshal.Copy(chunkData, 0, inputChunkPtr, chunkData.Length);
 
@@ -130,6 +151,7 @@ namespace CTFAK.Utils
 
         public static byte[] EncryptChunk(byte[] chunkData, int chunkSize)
         {
+            if (PortableNative.Enabled) return PortableNative.DecodeChunk(chunkData, chunkSize, MagicChar, _decryptionKey);
             IntPtr inputChunkPtr = Marshal.AllocHGlobal(chunkData.Length);
             Marshal.Copy(chunkData, 0, inputChunkPtr, chunkData.Length);
 

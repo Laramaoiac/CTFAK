@@ -18,16 +18,16 @@ namespace CTFAK
         
         public static string GamePath;
         public static string GameName =>Path.GetFileNameWithoutExtension(GamePath)??"EmptyGame";
-        public static string DumpPath => $"Dumps\\{GameName}";
-        public static string ImagePath=>$"{DumpPath}\\Images";
-        public static string SoundPath=>$"{DumpPath}\\Sounds";
-        public static string MusicPath=>$"{DumpPath}\\Musics";
+        public static string DumpPath => $"Dumps/{GameName}";
+        public static string ImagePath=>$"{DumpPath}/Images";
+        public static string SoundPath=>$"{DumpPath}/Sounds";
+        public static string MusicPath=>$"{DumpPath}/Musics";
 
-        public static string ChunkPath=>$"{DumpPath}\\Chunks";
-        public static string ExtensionPath=>$"{DumpPath}\\PackData\\Extensions";
-        public static string DLLPath=>$"{DumpPath}\\PackData\\DLLs";
-        public static string EXEPath=>$"{DumpPath}\\PackData\\Exes";
-        public static string IconPath=>$"{DumpPath}\\Icons";
+        public static string ChunkPath=>$"{DumpPath}/Chunks";
+        public static string ExtensionPath=>$"{DumpPath}/PackData/Extensions";
+        public static string DLLPath=>$"{DumpPath}/PackData/DLLs";
+        public static string EXEPath=>$"{DumpPath}/PackData/Exes";
+        public static string IconPath=>$"{DumpPath}/Icons";
               
         public static string AppName;
         public static string Copyright;

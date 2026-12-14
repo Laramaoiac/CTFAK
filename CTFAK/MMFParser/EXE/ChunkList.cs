@@ -171,7 +171,7 @@ namespace CTFAK.MMFParser.EXE
             {
                 if (ChunkData != null)
                 {
-                    string path = $"{Settings.ChunkPath}\\{Name}.chunk";
+                    string path = $"{Settings.ChunkPath}/{Name}.chunk";
                     File.WriteAllBytes(path, ChunkData);
                 }
             }

@@ -77,6 +77,12 @@ namespace CTFAK.Utils
 
         public static byte[] DecompressOldBlock(byte[] buff, int size, int decompSize, out Int32 actual_size)
         {
+            if (PortableNative.Enabled)
+            {
+                var output = new byte[decompSize];
+                actual_size = PortableNative.DecompressOld(buff, size, output, decompSize);
+                return output;
+            }
             var originalBuff = Marshal.AllocHGlobal(size);
             Marshal.Copy(buff, 0, originalBuff, buff.Length);
             var outputBuff = Marshal.AllocHGlobal(decompSize);

@@ -21,7 +21,7 @@ namespace CTFAK.Utils
             var timer = new Stopwatch();
             timer.Start();
             var bank = Program.CleanData.Images;
-            var fullPath = $"{Settings.ImagePath}\\Sorted\\{node.FullPath}";
+            var fullPath = $"{Settings.ImagePath}/Sorted/{node.FullPath}";
             if (fullPath == null) return;
             
             if (!(node.loader is ImageItem)) Directory.CreateDirectory(fullPath);
@@ -58,7 +58,7 @@ namespace CTFAK.Utils
         {
             foreach (var inst in frame.Objects)
             {
-                var path = $"{fullPath}\\{Helper.CleanInput(inst.FrameItem.Name)}";
+                var path = $"{fullPath}/{Helper.CleanInput(inst.FrameItem.Name)}";
                 Logger.Log("Saving Object to "+path);
                 SaveInstance(inst,bank,path);
             }
@@ -71,7 +71,7 @@ namespace CTFAK.Utils
             for (int i = 0; i < dir.Frames.Count; i++)
             {
                 var frame = dir.Frames[i];
-                bank.Images[frame].Save($"{fullPath}\\{i}.png");
+                bank.Images[frame].Save($"{fullPath}/{i}.png");
             }
         }
         public static void SaveInstance(ObjectInstance inst, ImageBank bank,string fullPath)
@@ -85,7 +85,7 @@ namespace CTFAK.Utils
                     case Constants.ObjectType.Active:
                         foreach (var pair in common.Animations.AnimationDict.ToArray())
                         {
-                            SaveAnimation(pair.Value,bank,fullPath+"\\Animation "+pair.Key); 
+                            SaveAnimation(pair.Value,bank,fullPath+"/Animation "+pair.Key); 
                         }
                         break;
                     case Constants.ObjectType.Counter:
@@ -94,7 +94,7 @@ namespace CTFAK.Utils
                         foreach (int frame in common?.Counters?.Frames)
                         {
                             var img = bank.FromHandle(frame);
-                            img.Save(fullPath+$"\\{frame}.png");
+                            img.Save(fullPath+$"/{frame}.png");
                         }
                         break;
                         
@@ -109,12 +109,12 @@ namespace CTFAK.Utils
             {
                 foreach (var dirpair in anim.DirectionDict.ToList())
                 {
-                    Directory.CreateDirectory($"{fullPath}\\Direction {anim.DirectionDict.ToList().IndexOf(dirpair)}");
+                    Directory.CreateDirectory($"{fullPath}/Direction {anim.DirectionDict.ToList().IndexOf(dirpair)}");
                     for (int i = 0; i < anim.DirectionDict[0].Frames.Count; i++)
                     {
                         if (dirpair.Value != null && dirpair.Value.Frames.Count > 0) continue;
                         var frame = dirpair.Value.Frames[i];
-                        bank.Images[frame].Save($"{fullPath}\\Direction {anim.DirectionDict.ToList().IndexOf(dirpair)}\\{i}.png");
+                        bank.Images[frame].Save($"{fullPath}/Direction {anim.DirectionDict.ToList().IndexOf(dirpair)}/{i}.png");
                     } 
                 }
             }
@@ -127,7 +127,7 @@ namespace CTFAK.Utils
                         Directory.CreateDirectory(fullPath);
                         var frame = dir.Frames[i];
                         bank.Images.TryGetValue(frame, out var img);
-                        img?.Save($"{fullPath}\\{i}.png");
+                        img?.Save($"{fullPath}/{i}.png");
                     }
 
                     break;
@@ -157,19 +157,19 @@ namespace CTFAK.Utils
 
         public static void Dump()
         {
-            var rootFolder = $"{Settings.ImagePath}\\Sorted";
+            var rootFolder = $"{Settings.ImagePath}/Sorted";
             var Bank = Exe.Instance.GameData.GameChunks.GetChunk<ImageBank>();
             var NumberOfImgFrames = CalculateFrameCount();
             foreach (var frame in Exe.Instance.GameData.Frames)
             {
                 if (frame.Objects != null)
                 {
-                    var currentFramePath = rootFolder + "\\" + Helper.CleanInput(frame.Name);
+                    var currentFramePath = rootFolder + "/" + Helper.CleanInput(frame.Name);
 
                     foreach (var item in frame.Objects)
                     {
                         
-                        var currentObjPath = currentFramePath + "\\" + Helper.CleanInput(item.Name);
+                        var currentObjPath = currentFramePath + "/" + Helper.CleanInput(item.Name);
                         //Directory.CreateDirectory(currentObjPath);
                         var frames = item.FrameItem.GetFrames();
                         foreach (var key in frames.Keys)
@@ -180,7 +180,7 @@ namespace CTFAK.Utils
                              try
                              {
                                  var path =
-                                     $"{Settings.ImagePath}\\Sorted\\{frame.Name}\\{Helper.CleanInput(item.Name)}\\{name}";
+                                     $"{Settings.ImagePath}/Sorted/{frame.Name}/{Helper.CleanInput(item.Name)}/{name}";
                                  Directory.CreateDirectory(Path.GetDirectoryName(path));
                                  //Logger.Log("Saving Image: "+path);
                                  actualFrame.Save(path);
@@ -247,13 +247,13 @@ namespace CTFAK.Utils
                                     {
                                         if (common.Animations.AnimationDict.Keys.Count > 1)
                                         {
-                                            finalPath += $"Animation{animIndex}\\";
+                                            finalPath += $"Animation{animIndex}/";
                                         }
                                     }
 
                                     if (anim.DirectionDict.Keys.Count > 1)
                                     {
-                                        finalPath += $"Direction{dirIndex}\\";
+                                        finalPath += $"Direction{dirIndex}/";
                                     }
 
                                     

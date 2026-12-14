@@ -126,11 +126,19 @@ namespace CTFAK
             Settings.Verbose = verbose;
             if (path.ToLower().EndsWith(".exe"))
             {
-                var icon = new IconLoader(path);
-                foreach (var ico in icon.GetAllIcons())
+                try
                 {
-                    if (File.Exists($"{Settings.IconPath}\\{ico.Width}x{ico.Height}.png")) continue;
-                    ico.Save(new FileStream($"{Settings.IconPath}\\{ico.Width}x{ico.Height}.png",FileMode.CreateNew));
+                    var icon = new IconLoader(path);
+                    foreach (var ico in icon.GetAllIcons())
+                    {
+                        if (File.Exists($"{Settings.IconPath}/{ico.Width}x{ico.Height}.png")) continue;
+                        ico.Save(new FileStream($"{Settings.IconPath}/{ico.Width}x{ico.Height}.png",FileMode.CreateNew));
+                    }
+                }
+                catch (Exception e)
+                {
+                    // Mono cannot open PNG-compressed icons; the game data matters more.
+                    Logger.Log("Could not dump the icons: " + e.Message);
                 }
                 
                 
@@ -145,7 +153,7 @@ namespace CTFAK
                 MFAGenerator.BuildMFA();
                 Logger.Log($"Decompiling Finished", true, ConsoleColor.Green);
 
-                var newWriter = new ByteWriter($"{Settings.DumpPath}\\repacked.exe", FileMode.Create);
+                var newWriter = new ByteWriter($"{Settings.DumpPath}/repacked.exe", FileMode.Create);
             }
             else if (path.ToLower().EndsWith(".apk"))
             {
@@ -194,6 +202,11 @@ namespace CTFAK
         }
         public static void InitNativeLibrary()
         {
+            if (PortableNative.Enabled)
+            {
+                ZLibInit.GlobalInit(FindLinuxZLib());
+                return;
+            }
             string arch = null;
             switch (RuntimeInformation.ProcessArchitecture)
             {
@@ -216,6 +229,20 @@ namespace CTFAK
                 throw new PlatformNotSupportedException($"Unable to find native library [{libPath}].");
 
             ZLibInit.GlobalInit(libPath);
+        }
+
+        private static string FindLinuxZLib()
+        {
+            var candidates = new[]
+            {
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "libz.so"),
+                "/lib/aarch64-linux-gnu/libz.so.1", "/usr/lib/aarch64-linux-gnu/libz.so.1",
+                "/lib/x86_64-linux-gnu/libz.so.1", "/usr/lib/x86_64-linux-gnu/libz.so.1",
+                "/usr/lib/libz.so.1", "/lib/libz.so.1"
+            };
+            foreach (var candidate in candidates)
+                if (File.Exists(candidate)) return candidate;
+            throw new PlatformNotSupportedException("Unable to find zlib (libz.so.1).");
         }
     }
 }

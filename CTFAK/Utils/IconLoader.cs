@@ -78,6 +78,13 @@ namespace CTFAK.Utils
             if (fileName == null)
                 throw new ArgumentNullException("fileName");
 
+            if (PortableNative.Enabled)
+            {
+                FileName = Path.GetFullPath(fileName);
+                iconData = PeIcons.Read(File.ReadAllBytes(fileName)).ToArray();
+                return;
+            }
+
             IntPtr hModule = IntPtr.Zero;
             try
             {
